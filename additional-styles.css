@@ -1,0 +1,586 @@
+/* Estilos adicionales para elementos específicos */
+
+/* Gestión de Categorías */
+.category-management {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.category-management h3 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #ecf0f1;
+    padding-bottom: 0.5rem;
+}
+
+.category-controls {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    align-items: flex-end;
+}
+
+.category-controls input {
+    flex: 1;
+    padding: 0.75rem;
+    border: 2px solid #ecf0f1;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.categories-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.category-item {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 5px;
+    border: 1px solid #ecf0f1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.category-item .category-name {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.category-item .category-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Controles de Descuento */
+.discount-controls {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 5px;
+    margin: 1rem 0;
+    border: 1px solid #ecf0f1;
+}
+
+.discount-controls h4 {
+    color: #2c3e50;
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+}
+
+.discount-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.btn-discount {
+    padding: 0.5rem 1rem;
+    border: 2px solid #3498db;
+    background: white;
+    color: #3498db;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.btn-discount:hover,
+.btn-discount.active {
+    background: #3498db;
+    color: white;
+}
+
+.btn-discount[data-discount="0"] {
+    border-color: #95a5a6;
+    color: #95a5a6;
+}
+
+.btn-discount[data-discount="0"]:hover,
+.btn-discount[data-discount="0"].active {
+    background: #95a5a6;
+    color: white;
+}
+
+/* Edición de Productos en Venta */
+.product-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-end;
+}
+
+.price-edit,
+.quantity-edit {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.price-edit label,
+.quantity-edit label {
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.price-input,
+.quantity-input {
+    width: 80px;
+    padding: 0.5rem;
+    border: 1px solid #ecf0f1;
+    border-radius: 3px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.price-input:focus,
+.quantity-input:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+/* Acciones de Venta */
+.sale-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.sale-actions .btn {
+    flex: 1;
+}
+
+/* Apartados con Descuento */
+.layaway-discount {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 5px;
+    margin: 1rem 0;
+    border: 1px solid #ecf0f1;
+}
+
+.layaway-discount h4 {
+    color: #2c3e50;
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+}
+
+.discount-result {
+    background: white;
+    padding: 0.75rem;
+    border-radius: 5px;
+    margin-top: 0.75rem;
+    border: 1px solid #27ae60;
+}
+
+.discount-result p {
+    margin: 0;
+    color: #27ae60;
+    font-weight: 600;
+}
+
+/* Gestión de Presupuesto */
+.budget-controls {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    border: 1px solid #ecf0f1;
+}
+
+.budget-input-group {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-end;
+}
+
+.budget-input-group label {
+    font-weight: 600;
+    color: #2c3e50;
+    white-space: nowrap;
+}
+
+.budget-input-group input {
+    flex: 1;
+    padding: 0.75rem;
+    border: 2px solid #ecf0f1;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+/* Product Input Group para Apartados */
+.product-input-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.or-divider {
+    color: #95a5a6;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.product-input-group input {
+    flex: 1;
+}
+
+/* Product Items */
+.product-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid #ecf0f1;
+    border-radius: 5px;
+    margin-bottom: 0.5rem;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.product-item:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+
+.product-item .product-info h4 {
+    margin: 0 0 0.5rem 0;
+    color: #2c3e50;
+}
+
+.product-item .product-info p {
+    margin: 0.25rem 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Cart Items */
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid #ecf0f1;
+    border-radius: 5px;
+    margin-bottom: 0.5rem;
+    background: white;
+}
+
+.cart-item .item-info h4 {
+    margin: 0 0 0.5rem 0;
+    color: #2c3e50;
+}
+
+.cart-item .item-info p {
+    margin: 0;
+    color: #666;
+    font-weight: 600;
+}
+
+.cart-item .item-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cart-item .item-actions span {
+    font-weight: 600;
+    color: #2c3e50;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* Layaway Items */
+.layaway-item {
+    background: white;
+    padding: 1rem;
+    border: 1px solid #ecf0f1;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+}
+
+.layaway-item h4 {
+    margin: 0 0 0.5rem 0;
+    color: #2c3e50;
+}
+
+.layaway-item p {
+    margin: 0.25rem 0;
+    color: #666;
+}
+
+.layaway-item .overdue {
+    background: #e74c3c;
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 3px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    display: inline-block;
+}
+
+/* Expense Items */
+.expense-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 1rem;
+    border: 1px solid #ecf0f1;
+    border-radius: 5px;
+    margin-bottom: 0.5rem;
+}
+
+.expense-item .expense-info h4 {
+    margin: 0 0 0.5rem 0;
+    color: #2c3e50;
+}
+
+.expense-item .expense-info p {
+    margin: 0.25rem 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.expense-item .expense-amount {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #e74c3c;
+}
+
+/* Status Indicators */
+.status {
+    padding: 0.25rem 0.5rem;
+    border-radius: 3px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status.success {
+    background: #d5f4e6;
+    color: #27ae60;
+}
+
+.status.warning {
+    background: #fef9e7;
+    color: #f39c12;
+}
+
+.status.error {
+    background: #fadbd8;
+    color: #e74c3c;
+}
+
+/* Invoice Styles */
+.invoice-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+.invoice-header h2 {
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+}
+
+.invoice-header p {
+    color: #666;
+    margin: 0.25rem 0;
+}
+
+.invoice-items table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+}
+
+.invoice-items th,
+.invoice-items td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.invoice-items th {
+    background: #f8f9fa;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.invoice-summary {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 2px solid #ecf0f1;
+    text-align: right;
+}
+
+.invoice-summary p {
+    margin: 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+/* Budget Progress Colors */
+.progress-fill {
+    transition: background-color 0.3s ease;
+}
+
+.progress-fill.low {
+    background: #27ae60;
+}
+
+.progress-fill.medium {
+    background: #f39c12;
+}
+
+.progress-fill.high {
+    background: #e74c3c;
+}
+
+/* Search and Filter Improvements */
+.inventory-controls input,
+.inventory-controls select {
+    padding: 0.75rem;
+    border: 2px solid #ecf0f1;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.inventory-controls input:focus,
+.inventory-controls select:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+/* Scanner Improvements */
+.scanner-container {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 10px;
+    border: 2px solid #ecf0f1;
+}
+
+.scanner-container video {
+    border: 3px solid #3498db;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Form Improvements */
+.form-group input:invalid,
+.form-group select:invalid {
+    border-color: #e74c3c;
+}
+
+.form-group input:valid,
+.form-group select:valid {
+    border-color: #27ae60;
+}
+
+/* Button States */
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:focus {
+    outline: 2px solid #3498db;
+    outline-offset: 2px;
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #3498db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Print Styles */
+@media print {
+    .nav-menu,
+    .header,
+    .btn,
+    .close {
+        display: none !important;
+    }
+    
+    .section {
+        display: block !important;
+        box-shadow: none !important;
+        border: 1px solid #000 !important;
+    }
+    
+    .modal {
+        position: static !important;
+        display: block !important;
+    }
+    
+    .modal-content {
+        box-shadow: none !important;
+        border: 1px solid #000 !important;
+    }
+}
+
+/* Accessibility Improvements */
+.btn:focus-visible {
+    outline: 2px solid #3498db;
+    outline-offset: 2px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #3498db;
+    outline-offset: 2px;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    .btn {
+        border: 2px solid currentColor;
+    }
+    
+    .section {
+        border: 2px solid currentColor;
+    }
+    
+    .progress-bar {
+        border: 2px solid currentColor;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Proveedor Electrónico</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="additional-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1><i class="fas fa-store"></i> Sistema de Proveedor</h1>
+            <div class="header-info">
+                <span id="current-date"></span>
+                <span id="budget-status"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Menu -->
+    <nav class="nav-menu">
+        <ul>
+            <li><a href="#alta-producto" class="nav-link active"><i class="fas fa-plus-circle"></i> Alta de Producto</a></li>
+            <li><a href="#venta" class="nav-link"><i class="fas fa-shopping-cart"></i> Venta</a></li>
+            <li><a href="#alta-cliente" class="nav-link"><i class="fas fa-user-plus"></i> Alta de Cliente</a></li>
+            <li><a href="#registro-productos" class="nav-link"><i class="fas fa-barcode"></i> Registro de Productos</a></li>
+            <li><a href="#inventario" class="nav-link"><i class="fas fa-boxes"></i> Inventario</a></li>
+            <li><a href="#apartados" class="nav-link"><i class="fas fa-clock"></i> Apartados</a></li>
+            <li><a href="#gastos" class="nav-link"><i class="fas fa-chart-line"></i> Control de Gastos</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Alta de Producto Section -->
+        <section id="alta-producto" class="section active">
+            <h2><i class="fas fa-plus-circle"></i> Alta de Producto</h2>
+            <form id="product-form" class="form">
+                <div class="form-group">
+                    <label for="product-name">Nombre del Producto:</label>
+                    <input type="text" id="product-name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="product-price">Precio:</label>
+                    <input type="number" id="product-price" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-stock">Existencia:</label>
+                    <input type="number" id="product-stock" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="product-barcode">Código de Barras/QR:</label>
+                    <div class="barcode-input">
+                        <input type="text" id="product-barcode" placeholder="Escanear o ingresar código">
+                        <button type="button" id="scan-barcode" class="btn btn-secondary">
+                            <i class="fas fa-qrcode"></i> Escanear
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Registrar Producto</button>
+            </form>
+        </section>
+
+        <!-- Venta Section -->
+        <section id="venta" class="section">
+            <h2><i class="fas fa-shopping-cart"></i> Venta</h2>
+            <div class="sale-container">
+                <div class="sale-left">
+                    <div class="product-search">
+                        <label for="search-product">Buscar Producto:</label>
+                        <div class="search-input">
+                            <input type="text" id="search-product" placeholder="Nombre, categoría o código">
+                            <button type="button" id="scan-sale" class="btn btn-secondary">
+                                <i class="fas fa-qrcode"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-list" id="product-list">
+                        <!-- Productos se cargarán dinámicamente -->
+                    </div>
+                </div>
+                <div class="sale-right">
+                    <div class="cart">
+                        <h3>Carrito de Compras</h3>
+                        <div class="cart-items" id="cart-items">
+                            <!-- Items del carrito -->
+                        </div>
+                        <div class="discount-controls">
+                            <h4>Aplicar Descuento</h4>
+                            <div class="discount-buttons">
+                                <button type="button" class="btn btn-discount" data-discount="5">5%</button>
+                                <button type="button" class="btn btn-discount" data-discount="10">10%</button>
+                                <button type="button" class="btn btn-discount" data-discount="15">15%</button>
+                                <button type="button" class="btn btn-discount" data-discount="0">Sin Descuento</button>
+                            </div>
+                        </div>
+                        <div class="cart-summary">
+                            <div class="summary-row">
+                                <span>Subtotal:</span>
+                                <span id="subtotal">$0.00</span>
+                            </div>
+                            <div class="summary-row discount" id="discount-row" style="display: none;">
+                                <span>Descuento:</span>
+                                <span id="discount-amount">$0.00</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total:</span>
+                                <span id="total">$0.00</span>
+                            </div>
+                        </div>
+                        <div class="sale-actions">
+                            <button id="complete-sale" class="btn btn-success" disabled>Completar Venta</button>
+                            <button id="generate-invoice" class="btn btn-primary" disabled>Generar Factura</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alta de Cliente Section -->
+        <section id="alta-cliente" class="section">
+            <h2><i class="fas fa-user-plus"></i> Alta de Cliente</h2>
+            <form id="client-form" class="form">
+                <div class="form-group">
+                    <label for="client-name">Nombre Completo:</label>
+                    <input type="text" id="client-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="client-email">Email:</label>
+                    <input type="email" id="client-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="client-phone">Teléfono:</label>
+                    <input type="tel" id="client-phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="client-address">Dirección:</label>
+                    <textarea id="client-address" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="client-rfc">RFC:</label>
+                    <input type="text" id="client-rfc" placeholder="Opcional">
+                </div>
+                <button type="submit" class="btn btn-primary">Registrar Cliente</button>
+            </form>
+        </section>
+
+        <!-- Registro de Productos Section -->
+        <section id="registro-productos" class="section">
+            <h2><i class="fas fa-barcode"></i> Registro de Productos</h2>
+            <div class="barcode-section">
+                <div class="scanner-container">
+                    <h3>Escanear Código</h3>
+                    <video id="scanner" width="400" height="300"></video>
+                    <button id="start-scanner" class="btn btn-primary">Iniciar Escáner</button>
+                    <button id="stop-scanner" class="btn btn-secondary" style="display: none;">Detener Escáner</button>
+                </div>
+                <div class="product-info" id="scanned-product-info">
+                    <h3>Información del Producto</h3>
+                    <div id="product-details">
+                        <!-- Información del producto escaneado -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inventario Section -->
+        <section id="inventario" class="section">
+            <h2><i class="fas fa-boxes"></i> Inventario en Tiempo Real</h2>
+            <div class="inventory-controls">
+                <input type="text" id="inventory-search" placeholder="Buscar productos...">
+                <select id="category-filter">
+                    <option value="electronica">Electrónica</option>
+                    <option value="herramientas">Herramientas</option>
+                    <option value="repuestos">Repuestos</option>
+                    <option value="accesorios">Accesorios</option>
+                </select>
+            </div>
+            <div class="inventory-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Existencia</th>
+                            <th>Ubicación</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-body">
+                        <!-- Inventario se cargará dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Apartados Section -->
+        <section id="apartados" class="section">
+            <h2><i class="fas fa-clock"></i> Sistema de Apartados</h2>
+            <div class="layaway-container">
+                <div class="layaway-form">
+                    <h3>Crear Apartado</h3>
+                    <form id="layaway-form">
+                        <div class="form-group">
+                            <label for="layaway-client">Cliente:</label>
+                            <select id="layaway-client" required>
+                                <option value="">Seleccionar cliente</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="layaway-product">Producto:</label>
+                            <input type="text" id="layaway-product-custom" placeholder="Escribir nombre del producto" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="layaway-price">Precio del Producto:</label>
+                            <input type="number" id="layaway-price" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="layaway-amount">Monto de Apartado (20% mínimo):</label>
+                            <input type="number" id="layaway-amount" step="0.01" required>
+                        </div>
+                        <div class="layaway-discount">
+                            <h4>Calcular Descuento</h4>
+                            <div class="discount-buttons">
+                                <button type="button" class="btn btn-discount" data-discount="5">5%</button>
+                                <button type="button" class="btn btn-discount" data-discount="10">10%</button>
+                                <button type="button" class="btn btn-discount" data-discount="15">15%</button>
+                                <button type="button" class="btn btn-discount" data-discount="0">Sin Descuento</button>
+                            </div>
+                            <div class="discount-result" id="layaway-discount-result" style="display: none;">
+                                <p>Precio con descuento: <span id="layaway-final-price">$0.00</span></p>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Crear Apartado</button>
+                    </form>
+                </div>
+                <div class="layaway-list">
+                    <h3>Apartados Activos</h3>
+                    <div id="layaway-items">
+                        <!-- Apartados se cargarán dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Control de Gastos Section -->
+        <section id="gastos" class="section">
+            <h2><i class="fas fa-chart-line"></i> Control de Gastos</h2>
+            <div class="expenses-container">
+                <div class="budget-overview">
+                    <h3>Presupuesto Mensual</h3>
+                    <div class="budget-info-note">
+                        <p><i class="fas fa-info-circle"></i> No se pueden realizar gastos que excedan el presupuesto disponible</p>
+                    </div>
+                    <div class="budget-controls">
+                        <div class="budget-input-group">
+                            <label for="monthly-budget">Modificar Presupuesto:</label>
+                            <input type="number" id="monthly-budget" step="100" placeholder="Nuevo presupuesto">
+                            <button type="button" id="update-budget" class="btn btn-secondary">
+                                <i class="fas fa-save"></i> Actualizar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="budget-info">
+                        <div class="budget-item">
+                            <span>Presupuesto Total:</span>
+                            <span id="total-budget">$0.00</span>
+                        </div>
+                        <div class="budget-item">
+                            <span>Gastado:</span>
+                            <span id="spent-amount">$0.00</span>
+                        </div>
+                        <div class="budget-item">
+                            <span>Disponible:</span>
+                            <span id="available-budget">$0.00</span>
+                        </div>
+                        <div class="budget-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="budget-progress-fill"></div>
+                            </div>
+                            <span id="budget-percentage">0%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="expense-form">
+                    <h3>Registrar Gasto</h3>
+                    <form id="expense-form">
+                        <div class="form-group">
+                            <label for="expense-description">Descripción:</label>
+                            <input type="text" id="expense-description" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="expense-amount">Monto:</label>
+                            <input type="number" id="expense-amount" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="expense-category">Categoría:</label>
+                            <select id="expense-category" required>
+                                <option value="inventario">Compra de Inventario</option>
+                                <option value="servicios">Servicios</option>
+                                <option value="equipamiento">Equipamiento</option>
+                                <option value="otros">Otros</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Registrar Gasto</button>
+                    </form>
+                </div>
+                <div class="expenses-list">
+                    <h3>Historial de Gastos</h3>
+                    <div id="expenses-items">
+                        <!-- Gastos se cargarán dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal para Factura -->
+    <div id="invoice-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="invoice-content">
+                <!-- Contenido de la factura -->
+            </div>
+            <button id="print-invoice" class="btn btn-primary">Imprimir Factura</button>
+        </div>
+    </div>
+
+    <!-- Alertas -->
+    <div id="alerts-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
